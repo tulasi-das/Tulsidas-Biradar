@@ -179,4 +179,32 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+  // Light / Dark theme toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  const syncThemeLabel = () => {
+    if (!themeToggle) return;
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const nextLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    themeToggle.setAttribute('aria-label', nextLabel);
+    themeToggle.setAttribute('title', isDark ? 'Light mode' : 'Dark mode');
+  };
+  syncThemeLabel();
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      if (next === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      try {
+        localStorage.setItem('tulsidas-theme', next);
+      } catch {
+        // Ignore storage errors
+      }
+      syncThemeLabel();
+    });
+  }
 });
