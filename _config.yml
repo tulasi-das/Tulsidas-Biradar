@@ -1,0 +1,7 @@
+# Minimal GitHub Pages configuration (no theme override so index.md renders cleanly)
+title: "Tulsidas Biradar"
+description: "A personal corner for Business Central learning paths, technical videos, and blogs worth exploring."
+baseurl: "" # Leave blank for username.github.io; or set "/repo-name" for a project site
+url: ""     # Optional: e.g. "https://your-username.github.io"
+exclude:
+  - README.md
