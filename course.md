@@ -1,7 +1,7 @@
 ---
+layout: null
 title: "Zero-To-Hero Course Site"
 ---
-<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -10,23 +10,23 @@ title: "Zero-To-Hero Course Site"
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="{{ '/' | relative_url }}" class="brand">Tulsidas Biradar</a>
+      <a href="./" class="brand">Tulsidas Biradar</a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="{{ '/' | relative_url }}#featured">Featured</a>
-        <a href="{{ '/blog/' | relative_url }}">BC Blog</a>
-        <a href="{{ '/course.html' | relative_url }}">Course Site</a>
-        <a href="{{ '/' | relative_url }}#about">About</a>
+        <a href="./#featured">Featured</a>
+        <a href="./blog/">BC Blog</a>
+        <a href="./course.html">Course Site</a>
+        <a href="./#about">About</a>
       </nav>
     </div>
   </header>
 
   <main class="container subpage-main">
-    <a class="back-link" href="{{ '/' | relative_url }}">&larr; Back to home</a>
+    <a class="back-link" href="./">&larr; Back to home</a>
     <section class="floating-card subpage-card">
       <div class="subpage-header">
         <div>
@@ -478,6 +478,6 @@ title: "Zero-To-Hero Course Site"
     </section>
   </main>
 
-  <script src="{{ '/assets/js/script.js' | relative_url }}"></script>
+  <script src="./assets/js/script.js"></script>
 </body>
 </html>

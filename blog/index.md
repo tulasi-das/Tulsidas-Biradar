@@ -1,7 +1,7 @@
 ---
+layout: null
 title: "BC Blog"
 ---
-<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -10,27 +10,27 @@ title: "BC Blog"
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="{{ '/' | relative_url }}" class="brand">Tulsidas Biradar</a>
+      <a href="../" class="brand">Tulsidas Biradar</a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="{{ '/' | relative_url }}#featured">Featured</a>
-        <a href="{{ '/blog/' | relative_url }}">BC Blog</a>
-        <a href="{{ '/course.html' | relative_url }}">Course Site</a>
-        <a href="{{ '/' | relative_url }}#about">About</a>
+        <a href="../#featured">Featured</a>
+        <a href="./">BC Blog</a>
+        <a href="../course.html">Course Site</a>
+        <a href="../#about">About</a>
       </nav>
     </div>
   </header>
 
   <main class="container subpage-main">
-    <a class="back-link" href="{{ '/' | relative_url }}">&larr; Back to home</a>
+    <a class="back-link" href="../">&larr; Back to home</a>
     <section class="floating-card subpage-card">
       <div class="subpage-header">
         <div>
-          <p class="card-meta">BC Blog &middot; Markdown posts in blog/</p>
+          <p class="card-meta">BC Blog</p>
           <h1>Getting Started with Business Central</h1>
           <p class="subpage-subtitle">Click any article title below to open its full post page, or search by topic.</p>
         </div>
@@ -46,7 +46,7 @@ title: "BC Blog"
       <div class="blog-list" id="blog-list">
         {% assign blog_pages = site.pages | where: "layout", "post" | sort: "date" | reverse %}
         {% for post in blog_pages %}
-        <a class="blog-row" href="{{ post.url | relative_url }}" data-search-item data-kind="blog" data-search-text="{{ post.title | downcase | escape }}">
+        <a class="blog-row" href="{{ post.name | replace: '.md', '.html' | prepend: './' }}" data-search-item data-kind="blog" data-search-text="{{ post.title | downcase | escape }}">
           <div>
             <div class="blog-row-title">{{ post.title }}</div>
             <div class="blog-row-meta">{{ post.date | date: "%Y-%m-%d" }}{% if post.read_time %} &middot; {{ post.read_time }}{% endif %}</div>
@@ -60,6 +60,6 @@ title: "BC Blog"
     </section>
   </main>
 
-  <script src="{{ '/assets/js/script.js' | relative_url }}"></script>
+  <script src="../assets/js/script.js"></script>
 </body>
 </html>
