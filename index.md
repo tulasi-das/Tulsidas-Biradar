@@ -171,7 +171,7 @@ description: "A personal corner for Business Central learning paths, technical v
   </main>
 
   <footer class="container site-footer">
-    <p>&copy; 2026 Tulsidas Biradar &middot; Microsoft Dynamics 365 Business Central</p>
+    <p>&copy; 2026 Tulsidas Biradar </p>
   </footer>
 
   <!-- Modal viewer opened when clicking any featured card -->
