@@ -21,6 +21,7 @@ description: "A personal corner for Business Central learning paths, technical v
         <a href="#featured">Featured</a>
         <a href="#about">About</a>
         <a href="#useful-links">Links</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -56,29 +57,29 @@ description: "A personal corner for Business Central learning paths, technical v
           </div>
         </a>
 
-        <!-- CARD 2: Copy this <a> block to add another linked card -->
-        <a class="floating-card post-card" href="https://techwithdas.blogspot.com/" target="_blank" rel="noopener noreferrer" aria-label="Open BC Blog">
+        <!-- CARD 2: Links to local page ./blog/ -->
+        <a class="floating-card post-card" href="./blog/" aria-label="Open BC Blog">
           <div class="post-card-media">
             <img src="./images/blog-spot.jpg" alt="BC Blog" loading="lazy" />
           </div>
           <div class="post-card-body">
-            <p class="card-meta">Blog · techwithdas.blogspot.com</p>
+            <p class="card-meta">Blog · 6 Articles · Markdown</p>
             <h2 class="card-title">BC Blog</h2>
             <p class="card-summary">Useful getting started blog for Business Central technical &amp; functional consultants.</p>
-            <span class="card-action">Visit blog <span aria-hidden="true">&nearr;</span></span>
+            <span class="card-action">Browse blog posts <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
 
-        <!-- CARD 3: Copy this <a> block to add another linked card -->
-        <a class="floating-card post-card" href="https://tulasi-das.github.io/ZeroToHero-Business-Central-AL/" target="_blank" rel="noopener noreferrer" aria-label="Open Zero-To-Hero Course Site">
+        <!-- CARD 3: Links to local page ./course.html -->
+        <a class="floating-card post-card" href="./course.html" aria-label="Open Zero-To-Hero Course Site">
           <div class="post-card-media">
             <img src="./images/course-site.jpg" alt="Zero-To-Hero Course Site" loading="lazy" />
           </div>
           <div class="post-card-body">
-            <p class="card-meta">Course Hub · Assignments · PDF Notes</p>
+            <p class="card-meta">Course Hub · 43 Videos · 23 PDF Notes · Assignments</p>
             <h2 class="card-title">Zero-To-Hero Course Site</h2>
             <p class="card-summary">Find all course videos in a structured order, along with hands-on assignments and downloadable PDF notes.</p>
-            <span class="card-action">Visit course site <span aria-hidden="true">&nearr;</span></span>
+            <span class="card-action">Explore course <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
         </div>
@@ -166,6 +167,48 @@ description: "A personal corner for Business Central learning paths, technical v
             <span aria-hidden="true">&nearr;</span>
           </div>
         </a>
+      </div>
+    </section>
+
+    <!-- Contact: FormSubmit sends messages to your inbox without showing the email address in the UI.
+         Tip: After clicking "Activate Form" once, replace the email below with FormSubmit's random token URL to hide it from page source too. -->
+    <section id="contact" class="contact-section" aria-label="Contact">
+      <div class="floating-card contact-card">
+        <div class="contact-info">
+          <div>
+            <p class="card-meta">Contact</p>
+            <h2 class="contact-heading">Send a message</h2>
+            <p class="contact-copy">Have a question about Business Central, AL development, the Zero-To-Hero course, or collaboration? Write a note here and I&apos;ll get back to you.</p>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" action="https://formsubmit.co/tulasidasbiradar1999@gmail.com" method="POST">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <div class="contact-grid">
+            <label class="contact-field">
+              <span>Your Name</span>
+              <input type="text" name="name" required placeholder="Full name" />
+            </label>
+            <label class="contact-field">
+              <span>Your Email</span>
+              <input type="email" name="email" required placeholder="you@example.com" />
+            </label>
+          </div>
+          <label class="contact-field">
+            <span>Subject</span>
+            <input type="text" name="_subject" placeholder="Question about Business Central..." />
+          </label>
+          <label class="contact-field">
+            <span>Message</span>
+            <textarea name="message" rows="4" required placeholder="Write your message here..."></textarea>
+          </label>
+          <p class="contact-status" id="contact-status" hidden></p>
+          <div class="contact-actions">
+            <button type="submit" class="btn-primary" id="contact-submit">Send message</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>

@@ -94,4 +94,89 @@ document.addEventListener('DOMContentLoaded', () => {
       closeModal();
     }
   });
+
+  // Blog & Course searchable list logic
+  const searchForm = document.getElementById('page-search-form');
+  const searchInput = document.getElementById('page-search-input');
+  const filterTabs = document.querySelectorAll('.filter-tab');
+  const emptyState = document.getElementById('search-empty');
+  let activeFilter = 'all';
+
+  function applyPageFilter() {
+    const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    const items = document.querySelectorAll('[data-search-item]');
+    if (!items.length) return;
+
+    let visibleCount = 0;
+    items.forEach((item) => {
+      const text = (item.getAttribute('data-search-text') || item.textContent || '').toLowerCase();
+      const kind = item.getAttribute('data-kind') || 'all';
+      const matchesFilter = activeFilter === 'all' || kind === activeFilter;
+      const matchesQuery = !q || text.includes(q);
+      const show = matchesFilter && matchesQuery;
+      item.style.display = show ? '' : 'none';
+      if (show) visibleCount += 1;
+    });
+
+    document.querySelectorAll('.resource-section').forEach((section) => {
+      const hasVisible = Array.from(section.querySelectorAll('[data-search-item]')).some(
+        (el) => el.style.display !== 'none'
+      );
+      section.style.display = hasVisible ? '' : 'none';
+    });
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount > 0;
+    }
+  }
+
+  if (searchForm && searchInput) {
+    searchForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      applyPageFilter();
+    });
+    searchInput.addEventListener('input', applyPageFilter);
+  }
+
+  filterTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeFilter = tab.getAttribute('data-filter') || 'all';
+      filterTabs.forEach((t) => t.classList.toggle('active', t === tab));
+      applyPageFilter();
+    });
+  });
+
+  // Contact form AJAX submit (sends to tulasidasbiradar1999@gmail.com via FormSubmit)
+  const contactForm = document.getElementById('contact-form');
+  const contactSubmit = document.getElementById('contact-submit');
+  const contactStatus = document.getElementById('contact-status');
+  if (contactForm && contactSubmit && contactStatus) {
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      contactSubmit.disabled = true;
+      contactSubmit.textContent = 'Sending...';
+      contactStatus.hidden = true;
+      contactStatus.classList.remove('error');
+
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch('https://formsubmit.co/ajax/tulasidasbiradar1999@gmail.com', {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: formData,
+        });
+        if (!response.ok) throw new Error('Send failed');
+        contactForm.reset();
+        contactStatus.textContent = 'Message sent! Thanks for reaching out.';
+        contactStatus.hidden = false;
+      } catch {
+        contactStatus.textContent = 'Could not send your message right now. Please try again in a moment.';
+        contactStatus.classList.add('error');
+        contactStatus.hidden = false;
+      } finally {
+        contactSubmit.disabled = false;
+        contactSubmit.textContent = 'Send message';
+      }
+    });
+  }
 });
